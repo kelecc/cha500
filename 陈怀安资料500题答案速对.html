@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>资料分析 500 题 · 答案速查</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --blue-900:#0b2a5b;
+    --blue-700:#1352b5;
+    --blue-600:#2563eb;
+    --blue-500:#3b82f6;
+    --blue-100:#dbeafe;
+    --blue-50:#eff6ff;
+    --ink:#0f172a;
+    --ink-2:#475569;
+    --ink-3:#94a3b8;
+    --line:#e2e8f5;
+    --white:#ffffff;
+    --radius:18px;
+    --shadow-sm:0 1px 2px rgba(15,42,90,.05), 0 4px 14px rgba(15,42,90,.05);
+    --shadow-md:0 10px 30px rgba(19,82,181,.12);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 520px at 12% -8%, #e6f0ff 0%, rgba(230,240,255,0) 62%),
+      radial-gradient(900px 480px at 96% 0%, #eaf3ff 0%, rgba(234,243,255,0) 55%),
+      linear-gradient(180deg,#f7faff 0%,#f2f6fd 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ===== 顶部 ===== */
+  header{
+    position:sticky;top:0;z-index:30;
+    backdrop-filter:saturate(180%) blur(14px);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);
+    background:rgba(255,255,255,.82);
+    border-bottom:1px solid var(--line);
+  }
+  .head-inner{
+    max-width:1080px;margin:0 auto;padding:14px 20px 12px;
+  }
+  .brand-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{
+    width:38px;height:38px;border-radius:12px;flex:0 0 auto;
+    background:linear-gradient(145deg,#2563eb,#38bdf8);
+    box-shadow:0 6px 16px rgba(37,99,235,.32);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:700;font-size:17px;letter-spacing:.5px;
+  }
+  h1{
+    font-size:19px;line-height:1.25;margin:0;font-weight:700;letter-spacing:.2px;
+    color:var(--blue-900);
+  }
+  h1 span{
+    display:block;font-size:12px;font-weight:400;color:var(--ink-3);margin-top:3px;letter-spacing:.3px;
+  }
+  .stats{
+    margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;
+  }
+  .stat{
+    background:var(--blue-50);border:1px solid #d9e6fb;border-radius:999px;
+    padding:5px 12px;font-size:12px;color:var(--blue-700);font-weight:500;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .stat b{font-weight:700;font-size:13px}
+
+  .toolbar{
+    display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;
+  }
+  .search{
+    position:relative;flex:1 1 220px;min-width:180px;
+  }
+  .search input{
+    width:100%;height:38px;border-radius:12px;border:1px solid var(--line);
+    background:#fff;padding:0 14px 0 36px;font-size:13.5px;color:var(--ink);
+    outline:none;transition:.2s;font-family:inherit;
+  }
+  .search input::placeholder{color:#a9b6cb}
+  .search input:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgba(59,130,246,.14)}
+  .search svg{position:absolute;left:12px;top:11px;width:16px;height:16px;stroke:#9aa8bf;fill:none;stroke-width:2}
+  .ghost-btn{
+    height:38px;padding:0 14px;border-radius:12px;border:1px solid var(--line);
+    background:#fff;color:var(--ink-2);font-size:13px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;transition:.18s;font-family:inherit;font-weight:500;
+  }
+  .ghost-btn:hover{border-color:#c3d7f7;color:var(--blue-700);background:var(--blue-50)}
+  .ghost-btn.on{background:var(--blue-600);border-color:var(--blue-600);color:#fff;box-shadow:0 6px 14px rgba(37,99,235,.25)}
+
+  .tabs{
+    display:flex;gap:8px;overflow-x:auto;padding:10px 20px 12px;max-width:1080px;margin:0 auto;
+    scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:var(--ink-2);font-size:12.5px;cursor:pointer;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:7px;transition:.18s;font-family:inherit;font-weight:500;
+  }
+  .tab:hover{border-color:#c3d7f7;color:var(--blue-700)}
+  .tab.active{background:linear-gradient(145deg,#2563eb,#3b82f6);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.26)}
+  .tab i{
+    font-style:normal;font-size:11px;opacity:.75;
+  }
+
+  /* ===== 主体 ===== */
+  main{max-width:1080px;margin:0 auto;padding:22px 20px 64px}
+  .section{margin-bottom:34px}
+  .section-head{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px;
+    padding-left:14px;border-left:4px solid var(--blue-500);
+  }
+  .section-head h2{
+    font-size:16.5px;margin:0;font-weight:700;color:var(--blue-900);letter-spacing:.2px;
+  }
+  .section-head .meta{font-size:12.5px;color:var(--ink-3)}
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:12px;
+  }
+
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);overflow:hidden;transition:box-shadow .22s,border-color .22s,transform .22s;
+  }
+  .card:hover{border-color:#cddffb;box-shadow:var(--shadow-md)}
+  .card.open{border-color:#9fc4fb;box-shadow:0 12px 34px rgba(37,99,235,.16)}
+  .card-btn{
+    width:100%;border:0;background:transparent;cursor:pointer;text-align:left;
+    padding:14px 16px;display:flex;align-items:center;gap:10px;font-family:inherit;
+  }
+  .card-btn:focus-visible{outline:2px solid var(--blue-500);outline-offset:-3px}
+  .dot{
+    width:9px;height:9px;border-radius:50%;flex:0 0 auto;
+    background:#cbd5e1;transition:.25s;
+  }
+  .card.open .dot{background:var(--blue-600);box-shadow:0 0 0 4px rgba(37,99,235,.14)}
+  .card-name{
+    font-size:14.5px;font-weight:600;color:var(--blue-900);letter-spacing:.2px;
+  }
+  .card-src{
+    font-size:11.5px;color:var(--ink-3);background:#f4f7fd;border:1px solid #e8eefb;
+    padding:2px 8px;border-radius:999px;white-space:nowrap;
+  }
+  .chev{
+    margin-left:auto;color:#a8b6cc;display:flex;align-items:center;transition:transform .28s ease,color .2s;
+  }
+  .card.open .chev{transform:rotate(180deg);color:var(--blue-600)}
+
+  .panel{
+    display:grid;grid-template-rows:0fr;
+    transition:grid-template-rows .3s cubic-bezier(.4,0,.2,1);
+  }
+  .card.open .panel{grid-template-rows:1fr}
+  .panel-inner{overflow:hidden}
+  .answer-box{
+    margin:0 12px 14px;padding:12px 12px 10px;border-radius:14px;
+    background:linear-gradient(160deg,#f3f8ff,#ffffff 62%);
+    border:1px solid #e6eefb;
+  }
+  .answer-line{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-size:11.5px;color:var(--ink-3);margin-bottom:9px;letter-spacing:.3px;
+  }
+  .answer-line .seq{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    letter-spacing:3.5px;color:var(--blue-700);font-weight:600;font-size:12px;
+  }
+  .answers{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+  .ans{
+    display:flex;flex-direction:column;align-items:center;gap:5px;
+    background:#fff;border:1px solid #e8eefb;border-radius:11px;padding:8px 2px 7px;
+  }
+  .ans .q{font-size:10.5px;color:var(--ink-3);letter-spacing:.2px}
+  .ans .a{
+    font-size:15px;font-weight:700;color:var(--blue-700);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    line-height:1;
+  }
+  .empty{
+    text-align:center;color:var(--ink-3);font-size:13.5px;padding:56px 10px;
+    background:#fff;border:1px dashed #dbe6f7;border-radius:var(--radius);
+  }
+  .hint-bar{
+    display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);
+    background:linear-gradient(120deg,#eef5ff,#f8fbff);
+    border:1px solid #e0ecfc;border-radius:14px;padding:11px 15px;margin-bottom:22px;
+  }
+  .hint-bar b{color:var(--blue-700)}
+  .hint-bar svg{flex:0 0 auto}
+  footer{
+    max-width:1080px;margin:0 auto;padding:0 20px 40px;
+    font-size:11.5px;color:#a9b6cb;text-align:center;line-height:1.9;
+  }
+  @media (max-width:600px){
+    .head-inner{padding:12px 14px 10px}
+    .tabs{padding:8px 14px 10px}
+    main{padding:16px 14px 48px}
+    h1{font-size:17px}
+    .stats{display:none}
+    .grid{grid-template-columns:1fr}
+    .search{flex:1 1 100%}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <div class="brand-row">
+      <div class="logo">答</div>
+      <h1>资料分析 500 题 · 答案速查<span>点击「材料」即展开该篇答案，其他篇自动收起</span></h1>
+      <div class="stats">
+        <span class="stat"><b id="statMat">100</b> 篇材料</span>
+        <span class="stat"><b id="statQ">500</b> 道题</span>
+      </div>
+    </div>
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+        <input id="q" type="search" placeholder="搜索材料编号或真题来源，如「材料 03」「2024 河北」" autocomplete="off">
+      </label>
+      <button class="ghost-btn" id="collapseAll" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9l8-5 8 5M4 15l8 5 8-5"/></svg>
+        <span>全部收起</span>
+      </button>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+</header>
+
+<main>
+  <div class="hint-bar">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg>
+    <span>每张卡片对应一篇材料，展开后仅显示<b>本篇第 1—5 题</b>的正确答案，答案顺序与题号一一对应。</span>
+  </div>
+  <div id="content"></div>
+</main>
+
+<footer>
+  <span>数据整理自《陈怀安资料实战 500 题》答案汇总页 · 共 9 个部分</span>
+</footer>
+
+<script>
+const DATA = [
+  { title:"2021 年联考资料分析", note:"13 篇材料 · 65 题", items:[
+    ["材料 01","2021 河北","CDABD"],["材料 02","2021 重庆","BDDCC"],["材料 03","2021 天津","ACDCD"],
+    ["材料 04","2021 福建","DDCCB"],["材料 05","2021 湖南","DBABA"],["材料 06","2021 甘肃","CABAD"],
+    ["材料 07","2021 宁夏","BDCBB"],["材料 08","2021 四川","DADCC"],["材料 09","2021 四川","ACDCC"],
+    ["材料 10","2021 新疆兵团","BACCC"],["材料 11","2021 河北","CBBAD"],["材料 12","2021 新疆兵团","CCBAC"],
+    ["材料 13","2021 新疆兵团","DBBCC"]
+  ]},
+  { title:"2022 年联考资料分析", note:"15 篇材料 · 75 题", items:[
+    ["材料 01","2022 四川","DBBDA"],["材料 02","2022 四川","DBDCC"],["材料 03","2022 青海","BADAD"],
+    ["材料 04","2022 青海","CBACC"],["材料 05","2022 天津","ADDBC"],["材料 06","2022 天津","CACAD"],
+    ["材料 07","2022 天津","BDBBD"],["材料 08","2022 河北","ABCDD"],["材料 09","2022 河北","BCACB"],
+    ["材料 10","2022 河北","DCCBB"],["材料 11","2022 河北","BBACC"],["材料 12","2022 福建","CBCAC"],
+    ["材料 13","2022 河南","CCBDD"],["材料 14","2022 甘肃","CABDD"],["材料 15","2022 湖南","BDACB"]
+  ]},
+  { title:"2023 年联考资料分析", note:"11 篇材料 · 55 题", items:[
+    ["材料 01","2023 河北","CBAAD"],["材料 02","2023 江西","BCBAD"],["材料 03","2023 新疆","DABCC"],
+    ["材料 04","2023 河北","DBBAD"],["材料 05","2023 黑龙江","BADBC"],["材料 06","2023 辽宁","AACBD"],
+    ["材料 07","2023 吉林","DDACB"],["材料 08","2023 吉林","BBBAB"],["材料 09","2023 福建","CBABC"],
+    ["材料 10","2023 河南","DCDBD"],["材料 11","2023 四川","DBBDC"]
+  ]},
+  { title:"2024 年联考资料分析", note:"14 篇材料 · 70 题", items:[
+    ["材料 01","2024 河北","BDCAD"],["材料 02","2024 河北","BDDCA"],["材料 03","2024 河北","ABDCC"],
+    ["材料 04","2024 河北","BDBDD"],["材料 05","2024 辽宁","BCCDA"],["材料 06","2024 辽宁","BCBCD"],
+    ["材料 07","2024 辽宁","BBBBA"],["材料 08","2024 吉林","BACCC"],["材料 09","2024 吉林","CDABC"],
+    ["材料 10","2024 黑龙江","BACBB"],["材料 11","2024 福建","CBACD"],["材料 12","2024 湖南","BCACC"],
+    ["材料 13","2024 福建","BCBDD"],["材料 14","2024 宁夏","ABCBC"]
+  ]},
+  { title:"2025 年联考资料分析", note:"13 篇材料 · 65 题", items:[
+    ["材料 01","2025 重庆","ADCCB"],["材料 02","2025 陕西","DACDB"],["材料 03","2025 河北","ADBAB"],
+    ["材料 04","2025 湖南","BAACD"],["材料 05","2025 内蒙古","CABBD"],["材料 06","2025 内蒙古","BBCDA"],
+    ["材料 07","2025 黑龙江","CCBBA"],["材料 08","2025 辽宁","BCBBC"],["材料 09","2025 辽宁","ACDBD"],
+    ["材料 10","2025 海南","ABDBB"],["材料 11","2025 福建","CDDAC"],["材料 12","2025 福建","DDACD"],
+    ["材料 13","2025 广西","CBACD"]
+  ]},
+  { title:"2026 年联考资料分析", note:"12 篇材料 · 60 题", items:[
+    ["材料 01","2026 河北","BABCD"],["材料 02","2026 宁夏","DBBCD"],["材料 03","2026 河北","CBBAD"],
+    ["材料 04","2026 河北","ADCCB"],["材料 05","2026 内蒙古","CBCBD"],["材料 06","2026 内蒙古","BBBBD"],
+    ["材料 07","2026 内蒙古","CBACD"],["材料 08","2026 辽宁","BCCAB"],["材料 09","2026 福建","BCCAD"],
+    ["材料 10","2026 甘肃","BBACB"],["材料 11","2026 云南","ADCCB"],["材料 12","2026 河南","BACDB"]
+  ]},
+  { title:"2025 年国考资料分析", note:"8 篇材料 · 40 题", items:[
+    ["材料 01","2025 行政执法","ACDAD"],["材料 02","2025 行政执法","BADCD"],["材料 03","2025 行政执法","CABDB"],
+    ["材料 04","2025 行政执法","ADBCC"],["材料 05","2025 地市","CABAC"],["材料 06","2025 地市","ACDDB"],
+    ["材料 07","2025 副省","ABCAD"],["材料 08","2025 副省","DBACB"]
+  ]},
+  { title:"2026 年国考资料分析", note:"8 篇材料 · 40 题", items:[
+    ["材料 01","2026 行政执法","CDACD"],["材料 02","2026 行政执法","CBACD"],["材料 03","2026 行政执法","BDCAD"],
+    ["材料 04","2026 行政执法","BACBA"],["材料 05","2026 地市","ADBCD"],["材料 06","2026 地市","BCBBD"],
+    ["材料 07","2026 副省","BDABC"],["材料 08","2026 副省","BCDCC"]
+  ]},
+  { title:"2027 年国考资料分析", note:"6 篇材料 · 30 题", items:[
+    ["材料 01","2027 行政执法","BDCDC"],["材料 02","2027 行政执法","CBAAD"],["材料 03","2027 行政执法","BDCAA"],
+    ["材料 04","2027 行政执法","BADDC"],["材料 05","2027 地市","BCBDA"],["材料 06","2027 地市","BDDAC"]
+  ]}
+];
+
+const QN = ["第 1 题","第 2 题","第 3 题","第 4 题","第 5 题"];
+const state = { section:"all", query:"", open:null };
+
+/* 统计 */
+(function(){
+  let mats=0, qs=0;
+  DATA.forEach(s=>{ mats+=s.items.length; s.items.forEach(i=>qs+=i[2].length); });
+  document.getElementById('statMat').textContent = mats;
+  document.getElementById('statQ').textContent = qs;
+})();
+
+/* 顶部标签 */
+function renderTabs(){
+  const box = document.getElementById('tabs');
+  const total = DATA.reduce((n,s)=>n+s.items.length,0);
+  const tabs = [{id:'all', label:'全部', n:total}].concat(DATA.map((s,i)=>({id:String(i), label:s.title.replace('资料分析',''), n:s.items.length})));
+  box.innerHTML = tabs.map(t=>
+    `<button class="tab${state.section===t.id?' active':''}" type="button" data-sec="${t.id}"><span>${t.label}</span><i>${t.n}</i></button>`
+  ).join('');
+  box.querySelectorAll('.tab').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      state.section = btn.dataset.sec;
+      state.open = null;
+      renderTabs(); renderContent();
+    });
+  });
+}
+
+/* 卡片 */
+function cardHTML(secIdx, idx, item){
+  const [name, src, ans] = item;
+  const key = secIdx + '-' + idx;
+  const open = state.open === key;
+  const seq = ans.split('').join('');
+  return `
+  <div class="card${open?' open':''}" data-key="${key}">
+    <button class="card-btn" type="button" aria-expanded="${open}">
+      <span class="dot"></span>
+      <span class="card-name">${name}</span>
+      <span class="card-src">${src}</span>
+      <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="panel">
+      <div class="panel-inner">
+        <div class="answer-box">
+          <div class="answer-line"><span>本篇答案</span><span class="seq">${seq}</span></div>
+          <div class="answers">
+            ${ans.split('').map((a,i)=>`<div class="ans"><span class="q">${QN[i]}</span><span class="a">${a}</span></div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderContent(){
+  const out = [];
+  const q = state.query.trim().toLowerCase();
+  let shown = 0;
+
+  DATA.forEach((sec, si)=>{
+    if(state.section !== 'all' && state.section !== String(si)) return;
+
+    let items = sec.items.map((it, ii)=>[it, ii]).filter(([it])=>{
+      if(!q) return true;
+      const hay = (it[0] + ' ' + it[1] + ' ' + sec.title).toLowerCase();
+      const bare = it[0].replace(/\s+/g,'');
+      return hay.includes(q) || bare.includes(q.replace(/\s+/g,''));
+    });
+    if(!items.length) return;
+    shown += items.length;
+
+    out.push(`<section class="section">
+      <div class="section-head">
+        <h2>${sec.title}</h2>
+        <span class="meta">${sec.note}</span>
+      </div>
+      <div class="grid">
+        ${items.map(([it, ii])=>cardHTML(si, ii, it)).join('')}
+      </div>
+    </section>`);
+  });
+
+  const box = document.getElementById('content');
+  box.innerHTML = shown ? out.join('') : `<div class="empty">没有匹配的材料，换个关键词试试</div>`;
+
+  box.querySelectorAll('.card').forEach(card=>{
+    card.querySelector('.card-btn').addEventListener('click', ()=>{
+      const key = card.dataset.key;
+      const willOpen = state.open !== key;
+      // 先收起所有
+      box.querySelectorAll('.card.open').forEach(c=>{
+        c.classList.remove('open');
+        c.querySelector('.card-btn').setAttribute('aria-expanded','false');
+      });
+      if(willOpen){
+        card.classList.add('open');
+        card.querySelector('.card-btn').setAttribute('aria-expanded','true');
+        state.open = key;
+        // 平滑滚动到可见区域
+        setTimeout(()=>{
+          const r = card.getBoundingClientRect();
+          const headerH = document.querySelector('header').offsetHeight;
+          if(r.top < headerH + 8){
+            window.scrollTo({top: window.scrollY + r.top - headerH - 12, behavior:'smooth'});
+          }
+        }, 180);
+      }else{
+        state.open = null;
+      }
+    });
+  });
+}
+
+/* 搜索 */
+let timer;
+document.getElementById('q').addEventListener('input', e=>{
+  clearTimeout(timer);
+  const v = e.target.value;
+  timer = setTimeout(()=>{ state.query = v; state.open = null; renderContent(); }, 140);
+});
+
+/* 全部收起 */
+document.getElementById('collapseAll').addEventListener('click', ()=>{
+  state.open = null;
+  document.querySelectorAll('.card.open').forEach(c=>{
+    c.classList.remove('open');
+    c.querySelector('.card-btn').setAttribute('aria-expanded','false');
+  });
+});
+
+renderTabs();
+renderContent();
+</script>
+</body>
+</html>
